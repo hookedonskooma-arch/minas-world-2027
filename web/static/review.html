@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gnomos Feedback Review</title><link rel="stylesheet" href="/feedback.css"><body class="review"><main>
+<header><img src="/gnomos.png" alt=""><h1>Gnomos feedback review</h1></header>
+<section><form id="login"><label for="review-code">Review code</label><input type="password" id="review-code" autocomplete="off" required><button class="primary">Open inbox</button></form>
+<p id="review-status" role="status"></p></section>
+<section id="inbox" hidden><h2>Pending notes</h2><div class="review-actions"><button id="select">Select up to 50</button><button id="approve" class="primary" disabled>Approve selected</button><button id="refresh">Refresh</button></div><ul id="pending" class="review-list"></ul></section>
+<section id="archive" hidden><h2>Approved notes</h2><ul id="approved" class="review-list"></ul></section>
+</main><script defer src="/review.js"></script></body></html>

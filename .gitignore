@@ -1,0 +1,13 @@
+/game/.godot/
+/game/assets/*-rigged_0.png
+/game/assets/*-fitted_0.png
+*.import
+/web/public/
+/web/node_modules/
+.vercel/
+.env*
+!.env.example
+/dist/
+*.exe
+*.pck
+*.wasm
