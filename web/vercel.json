@@ -1,1 +1,5 @@
-{"framework":null,"outputDirectory":"public"}
+{
+  "framework": null,
+  "buildCommand": "node ../scripts/build-web-ci.mjs",
+  "outputDirectory": "public"
+}
