@@ -6,6 +6,7 @@ const EYES := ["#aa854c", "#55a0e5", "#66a86f", "#9570c4"]
 const SEED_SPOTS := [Vector3(1.5,0,3.8), Vector3(3.6,0,1.9), Vector3(-3.2,0,1.2)]
 const FLOWER_BEDS := [Vector3(4.25,0,5.5), Vector3(5.35,0,5.5), Vector3(6.45,0,5.5)]
 const MURAL = preload("res://mural.gd")
+const CHIBITEK = preload("res://assets/chibitek.jpg")
 const LOGO = preload("res://assets/minas-logo.jpg")
 const ART_WALL := Vector3(7.3,0,.35)
 const TOUCH_PAD = preload("res://touch_pad.gd")
@@ -935,6 +936,18 @@ func make_title() -> void:
 	languages.select(language)
 	languages.item_selected.connect(apply_language)
 	title_settings.add_child(languages)
+	var credit := HBoxContainer.new()
+	credit.alignment = BoxContainer.ALIGNMENT_CENTER
+	credit.add_theme_constant_override("separation",8)
+	ui.add_child(credit)
+	var mark := TextureRect.new()
+	mark.texture = CHIBITEK
+	mark.custom_minimum_size = Vector2(54,38)
+	mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	credit.add_child(mark)
+	caption(credit,"Powered by Chibitek",14,Color("#654150"))
 	ui = original
 
 func apply_sound() -> void:
