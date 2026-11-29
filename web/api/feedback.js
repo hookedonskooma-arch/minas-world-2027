@@ -7,6 +7,7 @@ const notes = "feedback/notes/";
 const approvals = "feedback/approvals/";
 const settings = { access: "private", contentType: "application/json" };
 const grauLabel = "[Grau Academy] ";
+const grauWebOrigin = "https://hookedonskooma-arch.github.io";
 
 async function notifyGrau(category, message) {
   const hook = process.env.GRAU_DISCORD_WEBHOOK;
@@ -60,6 +61,17 @@ module.exports = async function handler(req,res) {
   const action = req.query.action || "submit";
   if (![ "submit", "review", "approve" ].includes(action)) return reply(404,{error:"unknown_action"});
   const method = action === "review" ? "GET" : "POST";
+  if (action === "submit") {
+    res.setHeader("Vary", "Origin");
+    if (req.headers.origin === grauWebOrigin) {
+      res.setHeader("Access-Control-Allow-Origin", grauWebOrigin);
+      if (req.method === "OPTIONS" && req.headers["access-control-request-method"] === "POST") {
+        res.setHeader("Access-Control-Allow-Methods", "POST");
+        res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+        return res.status(204).end();
+      }
+    }
+  }
   if (req.method !== method) {
     res.setHeader("Allow", method);
     return reply(405,{error:"method_not_allowed"});
