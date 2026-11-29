@@ -19,3 +19,5 @@ To deploy, use the linked Mina’s World Vercel project with `web/` as the CLI w
 The feedback API requires a connected **private Vercel Blob store** and distinct `MINA_FEEDBACK_KEY` and `MINA_REVIEW_KEY` environment variables. Keep keys in Vercel project settings. The game is at [minas-world-rust.vercel.app](https://minas-world-rust.vercel.app/) and the review inbox is at [review.html](https://minas-world-rust.vercel.app/review.html).
 
 The repository excludes deploy credentials, local saves, generated exports, import caches, and installed dependencies.
+
+The GitHub repository is connected to the existing Vercel project. A push to `main` builds the pinned Godot Web export on Vercel and updates the same production URL when the deployment succeeds. Other branches do not update production.
