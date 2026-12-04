@@ -10,7 +10,7 @@
     for(const item of items){
       const row=document.createElement("li");
       const name=document.createElement("label");
-      if(item.status==="pending"){
+      if(item.status!=="approved"){
         const box=document.createElement("input");
         box.type="checkbox";
         box.checked=selected.has(item.id);
